@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b22">
+<title>小应用合集</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 聚合主页（应用入口，位于各应用之上） ============ -->
+  <section id="view-portal" class="view view-portal">
+    <div class="portal-inner">
+      <header class="portal-head">
+        <span class="portal-kicker">MINI APPS</span>
+        <h1 class="portal-title">小应用合集</h1>
+      </header>
+      <div class="portal-grid">
+        <!-- 扩展新应用：在此复制一个 button.app-tile（改 id / data-open-app / 名称 / 图标），再到 app.js 绑定 -->
+        <button id="btn-enter-niuniule" class="app-tile" type="button" data-open-app="niuniule">
+          <span class="app-icon" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <rect x="5" y="5" width="86" height="86" rx="20" fill="#fdfbfa"/>
+              <g fill="none" stroke-linecap="round" stroke-width="12">
+                <circle cx="26" cy="48" r="11" stroke="#8fd3e8"/>
+                <circle cx="48" cy="48" r="11" stroke="#f0ece0"/>
+                <circle cx="70" cy="48" r="11" stroke="#2e2a86"/>
+                <path d="M26 37 A11 11 0 0 1 26 59" stroke="#2e2a86"/>
+                <path d="M48 37 A11 11 0 0 1 48 59" stroke="#8fd3e8"/>
+                <path d="M70 37 A11 11 0 0 1 70 59" stroke="#f0ece0"/>
+              </g>
+            </svg>
+          </span>
+          <span class="app-name">扭扭乐</span>
+          <span class="app-desc">16 种造型挑战</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 扭扭乐主页 ============ -->
+  <section id="view-home" class="view view-home is-hidden">
+    <button class="btn-back btn-back-float" type="button" data-back="portal">← 返回</button>
+    <div class="home-inner">
+      <div class="cover" aria-label="扭扭乐封面">
+        <svg class="cover-art" viewBox="0 0 640 420" role="img" aria-label="扭扭乐封面图">
+          <defs>
+            <pattern id="stripe" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="56" height="56" fill="#ffd84d"/>
+              <rect width="28" height="56" fill="#92d8ef"/>
+            </pattern>
+            <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-6 320 210)">
+            <rect x="52" y="26" width="536" height="368" rx="34" fill="url(#stripe)" stroke="#2e2a7b" stroke-width="3"/>
+            <rect x="52" y="26" width="536" height="368" rx="34" fill="url(#shine)"/>
+            <rect x="90" y="60" width="460" height="300" rx="24" fill="#fdfbfa" stroke="#2e2a7b" stroke-width="2.5"/>
+            <!-- 闪电装饰 -->
+            <path d="M520 74 l-30 44 18 2 -22 38 42 -52 -20 -2 12 -30z" fill="none" stroke="#3b3586" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M112 322 l26 -38 -16 -1 19 -33 -36 45 17 1 -10 26z" fill="none" stroke="#3b3586" stroke-width="4" stroke-linejoin="round"/>
+            <!-- 名称标签 -->
+            <g>
+              <rect x="112" y="80" width="180" height="62" rx="12" fill="#fffef7" stroke="#ffd84d" stroke-width="6"/>
+              <text x="202" y="124" text-anchor="middle" font-size="40" font-weight="900" fill="#332e7f" font-family="'Microsoft YaHei','PingFang SC',sans-serif">扭扭乐</text>
+            </g>
+            <!-- 中央扭扭乐造型 -->
+            <g transform="translate(320 214)">
+              <g fill="none" stroke-linecap="round" stroke-width="30">
+                <circle cx="-78" cy="0" r="52" stroke="#8fd3e8"/>
+                <circle cx="0" cy="0" r="52" stroke="#f0ece0"/>
+                <circle cx="78" cy="0" r="52" stroke="#2e2a86"/>
+                <path d="M-78 -52 A52 52 0 0 1 -78 52" stroke="#2e2a86"/>
+                <path d="M0 -52 A52 52 0 0 1 0 52" stroke="#8fd3e8"/>
+                <path d="M78 -52 A52 52 0 0 1 78 52" stroke="#f0ece0"/>
+              </g>
+            </g>
+            <text x="524" y="300" text-anchor="middle" font-size="30" font-weight="900" fill="#332e7f" font-family="Arial,sans-serif">16</text>
+            <text x="524" y="326" text-anchor="middle" font-size="15" fill="#6a6699" font-family="'Microsoft YaHei',sans-serif">种造型</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="load-area" class="load-area">
+        <div class="progress"><span id="progress-bar"></span></div>
+        <p id="load-text">正在加载资源… 0%</p>
+      </div>
+
+      <div id="home-actions" class="actions is-hidden">
+        <button id="btn-play" class="btn btn-primary" type="button">开始玩</button>
+        <button id="btn-random" class="btn btn-secondary" type="button">随机模式</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 开始玩 ============ -->
+  <section id="view-play" class="view is-hidden">
+    <header class="topbar">
+      <button class="btn-back" type="button" data-back>← 返回</button>
+      <span class="topbar-title">开始玩</span>
+      <button class="btn-help" type="button" data-help="play" title="帮助">?</button>
+    </header>
+    <main class="stage">
+      <div id="card-play" class="card"></div>
+    </main>
+    <footer class="pager">
+      <button id="btn-prev" class="btn btn-nav" type="button">← 上一张</button>
+      <span id="page-indicator" class="page-indicator">01 / 16</span>
+      <button id="btn-next" class="btn btn-nav" type="button">下一张 →</button>
+    </footer>
+  </section>
+
+  <!-- ============ 随机模式 ============ -->
+  <section id="view-random" class="view is-hidden">
+    <header class="topbar">
+      <button class="btn-back" type="button" data-back>← 返回</button>
+      <span class="topbar-title">随机模式</span>
+      <button class="btn-help" type="button" data-help="random" title="帮助" hidden>?</button>
+    </header>
+    <main class="stage stage-random">
+      <div id="card-random" class="card is-hidden"></div>
+      <button id="btn-draw" class="btn btn-draw" type="button">随机卡片</button>
+      <p id="recent-hint" class="hint is-hidden"></p>
+    </main>
+  </section>
+
+  <!-- ============ 帮助弹窗 ============ -->
+  <div id="help-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="玩法帮助">
+    <div class="modal-mask" data-close-help></div>
+    <div class="modal-box">
+      <button id="btn-close-help" class="modal-close" type="button" data-close-help aria-label="关闭">×</button>
+      <h3 id="help-title">玩法说明</h3>
+      <div class="modal-body"><img id="help-img" alt="玩法说明图"></div>
+    </div>
+  </div>
+
+</div>
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
